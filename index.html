@@ -1,0 +1,3254 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="John Book Expert - Book Visibility & Positioning Specialist. Transform your book's visibility with expert SEO, positioning, developmental editing, audiobook expansion, book trailers, and authority building.">
+    <meta name="keywords" content="book marketing, book SEO, book visibility, author marketing, book positioning, developmental editing, audiobook expansion, book trailer, magazine feature, author authority">
+    <meta name="author" content="John Book Expert">
+    <title>John Book Expert | Book Visibility & Positioning Specialist</title>
+
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;600;700;800;900&family=Inter:wght@300;400;500;600;700;800&family=Cormorant+Garamond:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+    <!-- AOS Animation Library -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/aos/2.3.4/aos.css">
+
+    <style>
+        /* ========== PRELOADER ========== */
+        #preloader {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(135deg, #2D1B69 0%, #1a0f3c 50%, #3D2B79 100%);
+            z-index: 99999;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            transition: opacity 0.8s ease, visibility 0.8s ease;
+        }
+
+        #preloader.hidden {
+            opacity: 0;
+            visibility: hidden;
+        }
+
+        .preloader-logo {
+            width: 120px;
+            height: 120px;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 3px solid rgba(212, 175, 55, 0.5);
+            animation: preloaderPulse 2s ease-in-out infinite;
+            margin-bottom: 30px;
+        }
+
+        @keyframes preloaderPulse {
+            0%, 100% { transform: scale(1); box-shadow: 0 0 20px rgba(212, 175, 55, 0.3); }
+            50% { transform: scale(1.08); box-shadow: 0 0 40px rgba(212, 175, 55, 0.6); }
+        }
+
+        .preloader-text {
+            color: #D4AF37;
+            font-family: 'Playfair Display', serif;
+            font-size: 1.5rem;
+            font-weight: 600;
+            letter-spacing: 4px;
+            text-transform: uppercase;
+            margin-bottom: 30px;
+            animation: fadeInOut 2s ease-in-out infinite;
+        }
+
+        @keyframes fadeInOut {
+            0%, 100% { opacity: 0.4; }
+            50% { opacity: 1; }
+        }
+
+        .preloader-bar-container {
+            width: 250px;
+            height: 3px;
+            background: rgba(255,255,255,0.1);
+            border-radius: 10px;
+            overflow: hidden;
+        }
+
+        .preloader-bar {
+            width: 0%;
+            height: 100%;
+            background: linear-gradient(90deg, #D4AF37, #F4E5A3, #D4AF37);
+            border-radius: 10px;
+            animation: loadBar 2.5s ease-in-out forwards;
+        }
+
+        @keyframes loadBar {
+            0% { width: 0%; }
+            50% { width: 70%; }
+            100% { width: 100%; }
+        }
+
+        /* ========== CSS VARIABLES ========== */
+        :root {
+            --deep-purple: #2D1B69;
+            --dark-purple: #1a0f3c;
+            --medium-purple: #3D2B79;
+            --light-purple: #6B5CA5;
+            --soft-purple: #9B8EC4;
+            --milk-white: #FAF8FF;
+            --cream-white: #F5F0FF;
+            --pure-white: #FFFFFF;
+            --gold: #D4AF37;
+            --gold-light: #F4E5A3;
+            --gold-dark: #B8941E;
+            --text-dark: #1a1a2e;
+            --text-medium: #4a4a6a;
+            --text-light: #7a7a9a;
+            --shadow-purple: rgba(45, 27, 105, 0.15);
+            --shadow-gold: rgba(212, 175, 55, 0.2);
+        }
+
+        /* ========== RESET & BASE ========== */
+        *, *::before, *::after {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+            overflow-x: hidden;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background: var(--milk-white);
+            color: var(--text-dark);
+            overflow-x: hidden;
+            line-height: 1.8;
+        }
+
+        ::selection {
+            background: var(--gold);
+            color: var(--deep-purple);
+        }
+
+        /* ========== SCROLLBAR ========== */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+
+        ::-webkit-scrollbar-track {
+            background: var(--dark-purple);
+        }
+
+        ::-webkit-scrollbar-thumb {
+            background: linear-gradient(180deg, var(--gold), var(--gold-dark));
+            border-radius: 10px;
+        }
+
+        /* ========== NAVIGATION ========== */
+        .navbar {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            z-index: 10000;
+            padding: 15px 0;
+            transition: all 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+            background: transparent;
+        }
+
+        .navbar.scrolled {
+            background: rgba(26, 15, 60, 0.97);
+            backdrop-filter: blur(20px);
+            padding: 10px 0;
+            box-shadow: 0 4px 30px rgba(0, 0, 0, 0.3);
+        }
+
+        .nav-container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 0 40px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .nav-logo {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            text-decoration: none;
+        }
+
+        .nav-logo img {
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 2px solid var(--gold);
+            transition: transform 0.3s ease;
+        }
+
+        .nav-logo:hover img {
+            transform: rotate(10deg) scale(1.1);
+        }
+
+        .nav-logo-text {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .nav-logo-name {
+            color: var(--gold);
+            font-family: 'Playfair Display', serif;
+            font-size: 1.2rem;
+            font-weight: 700;
+            letter-spacing: 1px;
+            line-height: 1.2;
+        }
+
+        .nav-logo-title {
+            color: rgba(255, 255, 255, 0.6);
+            font-size: 0.65rem;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            font-weight: 500;
+        }
+
+        .nav-links {
+            display: flex;
+            align-items: center;
+            gap: 5px;
+            list-style: none;
+        }
+
+        .nav-links a {
+            color: rgba(255, 255, 255, 0.85);
+            text-decoration: none;
+            font-size: 0.85rem;
+            font-weight: 500;
+            padding: 8px 18px;
+            border-radius: 25px;
+            transition: all 0.3s ease;
+            letter-spacing: 0.5px;
+            position: relative;
+        }
+
+        .nav-links a:hover {
+            color: var(--gold);
+            background: rgba(212, 175, 55, 0.1);
+        }
+
+        .nav-links a.nav-cta {
+            background: linear-gradient(135deg, var(--gold), var(--gold-dark));
+            color: var(--dark-purple);
+            font-weight: 700;
+            padding: 10px 25px;
+            letter-spacing: 0.5px;
+        }
+
+        .nav-links a.nav-cta:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 25px var(--shadow-gold);
+        }
+
+        /* Hamburger */
+        .hamburger {
+            display: none;
+            flex-direction: column;
+            gap: 5px;
+            cursor: pointer;
+            z-index: 10001;
+            padding: 5px;
+        }
+
+        .hamburger span {
+            width: 28px;
+            height: 2px;
+            background: var(--gold);
+            border-radius: 2px;
+            transition: all 0.3s ease;
+        }
+
+        .hamburger.active span:nth-child(1) {
+            transform: rotate(45deg) translate(5px, 5px);
+        }
+
+        .hamburger.active span:nth-child(2) {
+            opacity: 0;
+        }
+
+        .hamburger.active span:nth-child(3) {
+            transform: rotate(-45deg) translate(5px, -5px);
+        }
+
+        /* ========== HERO SECTION ========== */
+        .hero {
+            min-height: 100vh;
+            background: linear-gradient(135deg, var(--dark-purple) 0%, var(--deep-purple) 40%, var(--medium-purple) 100%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+            overflow: hidden;
+            padding: 120px 40px 80px;
+        }
+
+        /* Animated Background Particles */
+        .hero-particles {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            top: 0;
+            left: 0;
+            overflow: hidden;
+        }
+
+        .particle {
+            position: absolute;
+            border-radius: 50%;
+            background: rgba(212, 175, 55, 0.15);
+            animation: floatParticle linear infinite;
+        }
+
+        @keyframes floatParticle {
+            0% { transform: translateY(100vh) rotate(0deg); opacity: 0; }
+            10% { opacity: 1; }
+            90% { opacity: 1; }
+            100% { transform: translateY(-100px) rotate(720deg); opacity: 0; }
+        }
+
+        .hero-glow {
+            position: absolute;
+            width: 600px;
+            height: 600px;
+            border-radius: 50%;
+            background: radial-gradient(circle, rgba(212, 175, 55, 0.08), transparent 70%);
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            animation: glowPulse 4s ease-in-out infinite;
+        }
+
+        @keyframes glowPulse {
+            0%, 100% { transform: translate(-50%, -50%) scale(1); opacity: 0.5; }
+            50% { transform: translate(-50%, -50%) scale(1.3); opacity: 1; }
+        }
+
+        .hero-content {
+            max-width: 900px;
+            text-align: center;
+            position: relative;
+            z-index: 2;
+        }
+
+        .hero-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            background: rgba(212, 175, 55, 0.15);
+            border: 1px solid rgba(212, 175, 55, 0.3);
+            border-radius: 50px;
+            padding: 8px 24px;
+            margin-bottom: 30px;
+            animation: slideDown 1s ease 0.3s both;
+        }
+
+        .hero-badge span {
+            color: var(--gold);
+            font-size: 0.8rem;
+            font-weight: 600;
+            letter-spacing: 3px;
+            text-transform: uppercase;
+        }
+
+        .hero-badge i {
+            color: var(--gold);
+            font-size: 0.7rem;
+        }
+
+        @keyframes slideDown {
+            from { opacity: 0; transform: translateY(-30px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .hero h1 {
+            font-family: 'Playfair Display', serif;
+            font-size: clamp(2.5rem, 5.5vw, 4.5rem);
+            color: var(--pure-white);
+            font-weight: 800;
+            line-height: 1.15;
+            margin-bottom: 25px;
+            animation: slideUp 1s ease 0.5s both;
+        }
+
+        .hero h1 .gold-text {
+            color: var(--gold);
+            display: block;
+        }
+
+        .hero-subtitle {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: clamp(1.1rem, 2vw, 1.5rem);
+            color: rgba(255, 255, 255, 0.75);
+            max-width: 700px;
+            margin: 0 auto 20px;
+            line-height: 1.8;
+            animation: slideUp 1s ease 0.7s both;
+            font-weight: 400;
+        }
+
+        .hero-description {
+            font-size: 1rem;
+            color: rgba(255, 255, 255, 0.55);
+            max-width: 650px;
+            margin: 0 auto 40px;
+            line-height: 1.9;
+            animation: slideUp 1s ease 0.9s both;
+        }
+
+        @keyframes slideUp {
+            from { opacity: 0; transform: translateY(40px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .hero-cta-group {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 20px;
+            justify-content: center;
+            animation: slideUp 1s ease 1.1s both;
+        }
+
+        .btn-primary {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            background: linear-gradient(135deg, var(--gold), var(--gold-dark));
+            color: var(--dark-purple);
+            padding: 16px 40px;
+            border-radius: 50px;
+            text-decoration: none;
+            font-weight: 700;
+            font-size: 0.95rem;
+            letter-spacing: 1px;
+            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+            box-shadow: 0 4px 15px var(--shadow-gold);
+            border: none;
+            cursor: pointer;
+            text-transform: uppercase;
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-3px) scale(1.02);
+            box-shadow: 0 10px 40px rgba(212, 175, 55, 0.4);
+        }
+
+        .btn-secondary {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            background: transparent;
+            color: var(--pure-white);
+            padding: 16px 40px;
+            border-radius: 50px;
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 0.95rem;
+            letter-spacing: 1px;
+            transition: all 0.4s ease;
+            border: 2px solid rgba(255, 255, 255, 0.3);
+            text-transform: uppercase;
+        }
+
+        .btn-secondary:hover {
+            border-color: var(--gold);
+            color: var(--gold);
+            background: rgba(212, 175, 55, 0.1);
+            transform: translateY(-3px);
+        }
+
+        .hero-scroll-indicator {
+            position: absolute;
+            bottom: 40px;
+            left: 50%;
+            transform: translateX(-50%);
+            animation: bounce 2s ease-in-out infinite;
+            z-index: 2;
+        }
+
+        .hero-scroll-indicator a {
+            color: rgba(255, 255, 255, 0.4);
+            font-size: 1.5rem;
+            text-decoration: none;
+            transition: color 0.3s ease;
+        }
+
+        .hero-scroll-indicator a:hover {
+            color: var(--gold);
+        }
+
+        @keyframes bounce {
+            0%, 20%, 50%, 80%, 100% { transform: translateX(-50%) translateY(0); }
+            40% { transform: translateX(-50%) translateY(-15px); }
+            60% { transform: translateX(-50%) translateY(-8px); }
+        }
+
+        .hero-stats {
+            display: flex;
+            justify-content: center;
+            gap: 50px;
+            margin-top: 50px;
+            animation: slideUp 1s ease 1.3s both;
+        }
+
+        .hero-stat {
+            text-align: center;
+        }
+
+        .hero-stat-number {
+            font-family: 'Playfair Display', serif;
+            font-size: 2.2rem;
+            font-weight: 800;
+            color: var(--gold);
+            display: block;
+            line-height: 1;
+        }
+
+        .hero-stat-label {
+            font-size: 0.75rem;
+            color: rgba(255, 255, 255, 0.5);
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            margin-top: 8px;
+            font-weight: 500;
+        }
+
+        /* ========== SECTION STYLES ========== */
+        .section {
+            padding: 120px 40px;
+            position: relative;
+        }
+
+        .section-dark {
+            background: linear-gradient(135deg, var(--dark-purple), var(--deep-purple));
+            color: var(--pure-white);
+        }
+
+        .section-light {
+            background: var(--milk-white);
+        }
+
+        .section-cream {
+            background: var(--cream-white);
+        }
+
+        .section-gradient {
+            background: linear-gradient(180deg, var(--milk-white) 0%, var(--cream-white) 100%);
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .section-header {
+            text-align: center;
+            margin-bottom: 80px;
+        }
+
+        .section-label {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            font-size: 0.75rem;
+            font-weight: 700;
+            letter-spacing: 4px;
+            text-transform: uppercase;
+            color: var(--gold);
+            margin-bottom: 20px;
+        }
+
+        .section-label.light {
+            color: var(--gold);
+        }
+
+        .section-label i {
+            font-size: 0.6rem;
+        }
+
+        .section-title {
+            font-family: 'Playfair Display', serif;
+            font-size: clamp(2rem, 4vw, 3.2rem);
+            font-weight: 800;
+            line-height: 1.2;
+            margin-bottom: 25px;
+        }
+
+        .section-title.dark {
+            color: var(--deep-purple);
+        }
+
+        .section-title.light {
+            color: var(--pure-white);
+        }
+
+        .section-subtitle {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 1.25rem;
+            max-width: 700px;
+            margin: 0 auto;
+            line-height: 1.8;
+        }
+
+        .section-subtitle.dark {
+            color: var(--text-medium);
+        }
+
+        .section-subtitle.light {
+            color: rgba(255, 255, 255, 0.65);
+        }
+
+        .gold-divider {
+            width: 60px;
+            height: 3px;
+            background: linear-gradient(90deg, var(--gold), var(--gold-light));
+            margin: 20px auto;
+            border-radius: 3px;
+        }
+
+        /* ========== HARD TRUTH SECTION ========== */
+        .truth-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(340px, 1fr));
+            gap: 30px;
+            margin-top: 60px;
+        }
+
+        .truth-card {
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(212, 175, 55, 0.15);
+            border-radius: 20px;
+            padding: 45px 35px;
+            transition: all 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .truth-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 3px;
+            background: linear-gradient(90deg, transparent, var(--gold), transparent);
+            transform: scaleX(0);
+            transition: transform 0.5s ease;
+        }
+
+        .truth-card:hover::before {
+            transform: scaleX(1);
+        }
+
+        .truth-card:hover {
+            background: rgba(255, 255, 255, 0.08);
+            transform: translateY(-8px);
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.3);
+            border-color: rgba(212, 175, 55, 0.3);
+        }
+
+        .truth-number {
+            font-family: 'Playfair Display', serif;
+            font-size: 3.5rem;
+            font-weight: 900;
+            color: rgba(212, 175, 55, 0.2);
+            line-height: 1;
+            margin-bottom: 15px;
+        }
+
+        .truth-card h3 {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.3rem;
+            font-weight: 700;
+            color: var(--gold);
+            margin-bottom: 18px;
+            line-height: 1.4;
+        }
+
+        .truth-card p {
+            color: rgba(255, 255, 255, 0.65);
+            font-size: 0.95rem;
+            line-height: 1.9;
+        }
+
+        /* ========== ABOUT SECTION ========== */
+        .about-layout {
+            display: grid;
+            grid-template-columns: 1fr 1.3fr;
+            gap: 80px;
+            align-items: center;
+        }
+
+        .about-image-container {
+            position: relative;
+        }
+
+        .about-image {
+            width: 100%;
+            max-width: 450px;
+            border-radius: 20px;
+            object-fit: cover;
+            box-shadow: 0 30px 60px var(--shadow-purple);
+            border: 3px solid rgba(212, 175, 55, 0.3);
+            transition: transform 0.5s ease;
+        }
+
+        .about-image:hover {
+            transform: scale(1.02);
+        }
+
+        .about-image-decoration {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            top: 20px;
+            left: 20px;
+            border: 2px solid rgba(212, 175, 55, 0.2);
+            border-radius: 20px;
+            z-index: -1;
+        }
+
+        .about-badge-float {
+            position: absolute;
+            bottom: -20px;
+            right: -20px;
+            background: linear-gradient(135deg, var(--gold), var(--gold-dark));
+            color: var(--dark-purple);
+            padding: 18px 28px;
+            border-radius: 15px;
+            box-shadow: 0 10px 30px var(--shadow-gold);
+            text-align: center;
+            animation: floatBadge 3s ease-in-out infinite;
+        }
+
+        @keyframes floatBadge {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-10px); }
+        }
+
+        .about-badge-float .badge-number {
+            font-family: 'Playfair Display', serif;
+            font-size: 2rem;
+            font-weight: 900;
+            display: block;
+            line-height: 1;
+        }
+
+        .about-badge-float .badge-text {
+            font-size: 0.7rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .about-content h2 {
+            font-family: 'Playfair Display', serif;
+            font-size: clamp(2rem, 3.5vw, 2.8rem);
+            color: var(--deep-purple);
+            font-weight: 800;
+            line-height: 1.2;
+            margin-bottom: 25px;
+        }
+
+        .about-content h2 .highlight {
+            color: var(--gold);
+        }
+
+        .about-content p {
+            color: var(--text-medium);
+            font-size: 1.02rem;
+            line-height: 2;
+            margin-bottom: 20px;
+        }
+
+        .about-philosophy {
+            background: var(--cream-white);
+            border-left: 4px solid var(--gold);
+            padding: 30px;
+            border-radius: 0 15px 15px 0;
+            margin: 30px 0;
+        }
+
+        .about-philosophy p {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 1.2rem;
+            color: var(--deep-purple);
+            font-style: italic;
+            margin: 0;
+            line-height: 1.8;
+        }
+
+        .about-features {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+            margin-top: 30px;
+        }
+
+        .about-feature {
+            display: flex;
+            align-items: flex-start;
+            gap: 12px;
+        }
+
+        .about-feature i {
+            color: var(--gold);
+            font-size: 0.8rem;
+            margin-top: 6px;
+            flex-shrink: 0;
+        }
+
+        .about-feature span {
+            font-size: 0.92rem;
+            color: var(--text-medium);
+            font-weight: 500;
+        }
+
+        /* ========== METHODOLOGY SECTION ========== */
+        .methodology-timeline {
+            position: relative;
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .methodology-timeline::before {
+            content: '';
+            position: absolute;
+            left: 50%;
+            transform: translateX(-50%);
+            top: 0;
+            bottom: 0;
+            width: 2px;
+            background: linear-gradient(180deg, var(--gold), rgba(212, 175, 55, 0.2));
+        }
+
+        .methodology-item {
+            display: flex;
+            align-items: flex-start;
+            margin-bottom: 60px;
+            position: relative;
+        }
+
+        .methodology-item:nth-child(odd) {
+            flex-direction: row;
+            padding-right: calc(50% + 40px);
+            text-align: right;
+        }
+
+        .methodology-item:nth-child(even) {
+            flex-direction: row-reverse;
+            padding-left: calc(50% + 40px);
+            text-align: left;
+        }
+
+        .methodology-dot {
+            position: absolute;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 20px;
+            height: 20px;
+            background: var(--gold);
+            border-radius: 50%;
+            border: 4px solid var(--milk-white);
+            box-shadow: 0 0 0 3px rgba(212, 175, 55, 0.3);
+            z-index: 2;
+        }
+
+        .methodology-content {
+            background: var(--pure-white);
+            border-radius: 15px;
+            padding: 30px;
+            box-shadow: 0 10px 30px var(--shadow-purple);
+            border: 1px solid rgba(212, 175, 55, 0.1);
+            transition: all 0.4s ease;
+        }
+
+        .methodology-content:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 20px 50px var(--shadow-purple);
+            border-color: rgba(212, 175, 55, 0.3);
+        }
+
+        .methodology-phase {
+            font-size: 0.7rem;
+            font-weight: 700;
+            color: var(--gold);
+            letter-spacing: 3px;
+            text-transform: uppercase;
+            margin-bottom: 8px;
+        }
+
+        .methodology-content h3 {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.2rem;
+            color: var(--deep-purple);
+            margin-bottom: 12px;
+        }
+
+        .methodology-content p {
+            font-size: 0.9rem;
+            color: var(--text-medium);
+            line-height: 1.8;
+        }
+
+        /* ========== SERVICES SECTION ========== */
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(360px, 1fr));
+            gap: 35px;
+        }
+
+        .service-card {
+            background: var(--pure-white);
+            border-radius: 24px;
+            padding: 50px 40px;
+            box-shadow: 0 10px 40px var(--shadow-purple);
+            border: 1px solid rgba(107, 92, 165, 0.1);
+            transition: all 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .service-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 4px;
+            background: linear-gradient(90deg, var(--deep-purple), var(--gold), var(--deep-purple));
+            transform: scaleX(0);
+            transform-origin: center;
+            transition: transform 0.5s ease;
+        }
+
+        .service-card:hover::before {
+            transform: scaleX(1);
+        }
+
+        .service-card:hover {
+            transform: translateY(-12px);
+            box-shadow: 0 25px 60px var(--shadow-purple);
+            border-color: rgba(212, 175, 55, 0.2);
+        }
+
+        .service-icon {
+            width: 70px;
+            height: 70px;
+            border-radius: 20px;
+            background: linear-gradient(135deg, var(--deep-purple), var(--medium-purple));
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 25px;
+            transition: all 0.4s ease;
+        }
+
+        .service-card:hover .service-icon {
+            background: linear-gradient(135deg, var(--gold), var(--gold-dark));
+            transform: scale(1.1) rotate(5deg);
+        }
+
+        .service-icon i {
+            color: var(--gold);
+            font-size: 1.6rem;
+            transition: color 0.4s ease;
+        }
+
+        .service-card:hover .service-icon i {
+            color: var(--dark-purple);
+        }
+
+        .service-card h3 {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.4rem;
+            color: var(--deep-purple);
+            font-weight: 700;
+            margin-bottom: 15px;
+            line-height: 1.3;
+        }
+
+        .service-card p {
+            color: var(--text-medium);
+            font-size: 0.95rem;
+            line-height: 1.9;
+            margin-bottom: 20px;
+        }
+
+        .service-features {
+            list-style: none;
+            margin-bottom: 25px;
+        }
+
+        .service-features li {
+            display: flex;
+            align-items: flex-start;
+            gap: 10px;
+            padding: 8px 0;
+            font-size: 0.88rem;
+            color: var(--text-medium);
+            border-bottom: 1px solid rgba(107, 92, 165, 0.07);
+        }
+
+        .service-features li:last-child {
+            border-bottom: none;
+        }
+
+        .service-features li i {
+            color: var(--gold);
+            font-size: 0.7rem;
+            margin-top: 5px;
+            flex-shrink: 0;
+        }
+
+        .service-cta {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            color: var(--deep-purple);
+            font-weight: 700;
+            font-size: 0.88rem;
+            text-decoration: none;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+            transition: all 0.3s ease;
+        }
+
+        .service-cta:hover {
+            color: var(--gold);
+            gap: 14px;
+        }
+
+        /* ========== FEATURED AUTHORS / TESTIMONIALS ========== */
+        .testimonials-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(360px, 1fr));
+            gap: 40px;
+        }
+
+        .testimonial-card {
+            background: rgba(255, 255, 255, 0.06);
+            border: 1px solid rgba(212, 175, 55, 0.15);
+            border-radius: 24px;
+            padding: 45px 35px;
+            transition: all 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+            position: relative;
+        }
+
+        .testimonial-card:hover {
+            background: rgba(255, 255, 255, 0.1);
+            transform: translateY(-10px);
+            box-shadow: 0 25px 50px rgba(0, 0, 0, 0.3);
+            border-color: rgba(212, 175, 55, 0.35);
+        }
+
+        .testimonial-quote-icon {
+            font-family: 'Playfair Display', serif;
+            font-size: 4rem;
+            color: rgba(212, 175, 55, 0.25);
+            line-height: 1;
+            margin-bottom: 5px;
+        }
+
+        .testimonial-text {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 1.15rem;
+            color: rgba(255, 255, 255, 0.8);
+            line-height: 1.9;
+            margin-bottom: 30px;
+            font-style: italic;
+        }
+
+        .testimonial-author-info {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            margin-bottom: 25px;
+        }
+
+        .testimonial-author-pic {
+            width: 65px;
+            height: 65px;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 3px solid var(--gold);
+            transition: transform 0.3s ease;
+        }
+
+        .testimonial-author-pic:hover {
+            transform: scale(1.1);
+        }
+
+        .testimonial-author-details h4 {
+            font-family: 'Playfair Display', serif;
+            color: var(--gold);
+            font-size: 1.1rem;
+            font-weight: 700;
+        }
+
+        .testimonial-author-details span {
+            color: rgba(255, 255, 255, 0.5);
+            font-size: 0.8rem;
+            font-weight: 500;
+        }
+
+        .testimonial-author-details .author-email-link {
+            display: block;
+            color: rgba(255, 255, 255, 0.45);
+            font-size: 0.75rem;
+            margin-top: 3px;
+            text-decoration: none;
+            transition: color 0.3s ease;
+        }
+
+        .testimonial-author-details .author-email-link:hover {
+            color: var(--gold);
+        }
+
+        .testimonial-book-section {
+            display: flex;
+            align-items: center;
+            gap: 18px;
+            padding-top: 20px;
+            border-top: 1px solid rgba(212, 175, 55, 0.15);
+        }
+
+        .testimonial-book-link {
+            display: block;
+            flex-shrink: 0;
+            transition: transform 0.3s ease;
+        }
+
+        .testimonial-book-link:hover {
+            transform: scale(1.05);
+        }
+
+        .testimonial-book-img {
+            width: 90px;
+            height: 120px;
+            object-fit: cover;
+            border-radius: 8px;
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.3);
+            border: 2px solid rgba(212, 175, 55, 0.3);
+        }
+
+        .testimonial-book-details {
+            flex: 1;
+        }
+
+        .testimonial-book-details h5 {
+            color: var(--pure-white);
+            font-family: 'Playfair Display', serif;
+            font-size: 0.95rem;
+            margin-bottom: 5px;
+        }
+
+        .testimonial-book-details span {
+            color: rgba(255, 255, 255, 0.5);
+            font-size: 0.8rem;
+        }
+
+        .amazon-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            margin-top: 10px;
+            padding: 6px 14px;
+            background: rgba(255, 153, 0, 0.15);
+            border: 1px solid rgba(255, 153, 0, 0.3);
+            border-radius: 20px;
+            text-decoration: none;
+            transition: all 0.3s ease;
+        }
+
+        .amazon-badge:hover {
+            background: rgba(255, 153, 0, 0.25);
+            transform: translateY(-2px);
+        }
+
+        .amazon-badge img {
+            height: 16px;
+            width: auto;
+        }
+
+        .amazon-badge span {
+            color: #FF9900;
+            font-size: 0.7rem;
+            font-weight: 700;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+        }
+
+        /* ========== PROCESS SECTION ========== */
+        .process-steps {
+            display: grid;
+            grid-template-columns: repeat(5, 1fr);
+            gap: 20px;
+            position: relative;
+        }
+
+        .process-steps::before {
+            content: '';
+            position: absolute;
+            top: 55px;
+            left: 10%;
+            right: 10%;
+            height: 2px;
+            background: linear-gradient(90deg, transparent, var(--gold), transparent);
+            z-index: 0;
+        }
+
+        .process-step {
+            text-align: center;
+            position: relative;
+            z-index: 1;
+        }
+
+        .process-step-number {
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, var(--deep-purple), var(--medium-purple));
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 20px;
+            border: 3px solid var(--gold);
+            transition: all 0.4s ease;
+        }
+
+        .process-step:hover .process-step-number {
+            background: linear-gradient(135deg, var(--gold), var(--gold-dark));
+            transform: scale(1.15);
+        }
+
+        .process-step-number span {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.3rem;
+            font-weight: 800;
+            color: var(--gold);
+            transition: color 0.4s ease;
+        }
+
+        .process-step:hover .process-step-number span {
+            color: var(--dark-purple);
+        }
+
+        .process-step h4 {
+            font-family: 'Playfair Display', serif;
+            font-size: 1rem;
+            color: var(--deep-purple);
+            margin-bottom: 10px;
+            font-weight: 700;
+        }
+
+        .process-step p {
+            font-size: 0.82rem;
+            color: var(--text-medium);
+            line-height: 1.7;
+        }
+
+        /* ========== TRUST BADGES ========== */
+        .trust-section {
+            padding: 60px 40px;
+            background: linear-gradient(135deg, var(--cream-white), var(--milk-white));
+        }
+
+        .trust-badges {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 50px;
+        }
+
+        .trust-badge {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 10px;
+            opacity: 0.7;
+            transition: opacity 0.3s ease;
+        }
+
+        .trust-badge:hover {
+            opacity: 1;
+        }
+
+        .trust-badge i {
+            font-size: 2rem;
+            color: var(--deep-purple);
+        }
+
+        .trust-badge span {
+            font-size: 0.72rem;
+            font-weight: 700;
+            color: var(--text-medium);
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            text-align: center;
+        }
+
+        /* ========== WHY ME SECTION ========== */
+        .why-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 30px;
+        }
+
+        .why-card {
+            text-align: center;
+            padding: 45px 30px;
+            border-radius: 20px;
+            background: var(--pure-white);
+            box-shadow: 0 8px 30px var(--shadow-purple);
+            border: 1px solid rgba(107, 92, 165, 0.08);
+            transition: all 0.5s ease;
+        }
+
+        .why-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 20px 50px var(--shadow-purple);
+            border-color: rgba(212, 175, 55, 0.3);
+        }
+
+        .why-icon {
+            width: 80px;
+            height: 80px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, rgba(45, 27, 105, 0.08), rgba(212, 175, 55, 0.08));
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 25px;
+            transition: all 0.4s ease;
+        }
+
+        .why-card:hover .why-icon {
+            background: linear-gradient(135deg, var(--gold), var(--gold-dark));
+            transform: scale(1.1);
+        }
+
+        .why-icon i {
+            font-size: 1.8rem;
+            color: var(--deep-purple);
+            transition: color 0.4s ease;
+        }
+
+        .why-card:hover .why-icon i {
+            color: var(--dark-purple);
+        }
+
+        .why-card h3 {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.2rem;
+            color: var(--deep-purple);
+            margin-bottom: 12px;
+        }
+
+        .why-card p {
+            font-size: 0.9rem;
+            color: var(--text-medium);
+            line-height: 1.8;
+        }
+
+        /* ========== CTA BANNER ========== */
+        .cta-banner {
+            background: linear-gradient(135deg, var(--deep-purple) 0%, var(--dark-purple) 50%, var(--medium-purple) 100%);
+            padding: 100px 40px;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .cta-banner::before {
+            content: '';
+            position: absolute;
+            width: 500px;
+            height: 500px;
+            border-radius: 50%;
+            background: radial-gradient(circle, rgba(212, 175, 55, 0.08), transparent 70%);
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+        }
+
+        .cta-content {
+            position: relative;
+            z-index: 2;
+            max-width: 750px;
+            margin: 0 auto;
+        }
+
+        .cta-content h2 {
+            font-family: 'Playfair Display', serif;
+            font-size: clamp(2rem, 4vw, 3rem);
+            color: var(--pure-white);
+            font-weight: 800;
+            margin-bottom: 20px;
+            line-height: 1.2;
+        }
+
+        .cta-content p {
+            color: rgba(255, 255, 255, 0.65);
+            font-size: 1.05rem;
+            line-height: 1.9;
+            margin-bottom: 15px;
+        }
+
+        .cta-email-display {
+            display: inline-flex;
+            align-items: center;
+            gap: 12px;
+            background: rgba(212, 175, 55, 0.1);
+            border: 1px solid rgba(212, 175, 55, 0.3);
+            border-radius: 50px;
+            padding: 14px 30px;
+            margin: 25px 0;
+            transition: all 0.3s ease;
+        }
+
+        .cta-email-display:hover {
+            background: rgba(212, 175, 55, 0.2);
+        }
+
+        .cta-email-display i {
+            color: var(--gold);
+            font-size: 1.1rem;
+        }
+
+        .cta-email-display a {
+            color: var(--gold);
+            text-decoration: none;
+            font-size: 1.05rem;
+            font-weight: 600;
+            letter-spacing: 0.5px;
+        }
+
+        /* ========== CONTACT / WORK WITH ME ========== */
+        .contact-layout {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 60px;
+            align-items: start;
+        }
+
+        .contact-info h3 {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.8rem;
+            color: var(--deep-purple);
+            margin-bottom: 20px;
+        }
+
+        .contact-info p {
+            color: var(--text-medium);
+            font-size: 1rem;
+            line-height: 2;
+            margin-bottom: 20px;
+        }
+
+        .contact-detail {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            padding: 18px 0;
+            border-bottom: 1px solid rgba(107, 92, 165, 0.1);
+        }
+
+        .contact-detail-icon {
+            width: 50px;
+            height: 50px;
+            border-radius: 15px;
+            background: linear-gradient(135deg, var(--deep-purple), var(--medium-purple));
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+        }
+
+        .contact-detail-icon i {
+            color: var(--gold);
+            font-size: 1.1rem;
+        }
+
+        .contact-detail-text h4 {
+            font-size: 0.8rem;
+            color: var(--text-light);
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            font-weight: 600;
+            margin-bottom: 4px;
+        }
+
+        .contact-detail-text a,
+        .contact-detail-text span {
+            color: var(--deep-purple);
+            font-size: 1rem;
+            font-weight: 600;
+            text-decoration: none;
+            transition: color 0.3s ease;
+        }
+
+        .contact-detail-text a:hover {
+            color: var(--gold);
+        }
+
+        .contact-form-wrapper {
+            background: var(--pure-white);
+            border-radius: 24px;
+            padding: 50px;
+            box-shadow: 0 15px 50px var(--shadow-purple);
+            border: 1px solid rgba(107, 92, 165, 0.1);
+        }
+
+        .contact-form-wrapper h3 {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.5rem;
+            color: var(--deep-purple);
+            margin-bottom: 8px;
+        }
+
+        .contact-form-wrapper .form-subtitle {
+            color: var(--text-light);
+            font-size: 0.88rem;
+            margin-bottom: 30px;
+        }
+
+        .form-group {
+            margin-bottom: 22px;
+        }
+
+        .form-group label {
+            display: block;
+            font-size: 0.8rem;
+            font-weight: 700;
+            color: var(--deep-purple);
+            letter-spacing: 1px;
+            text-transform: uppercase;
+            margin-bottom: 8px;
+        }
+
+        .form-group input,
+        .form-group select,
+        .form-group textarea {
+            width: 100%;
+            padding: 14px 18px;
+            border: 2px solid rgba(107, 92, 165, 0.15);
+            border-radius: 12px;
+            font-family: 'Inter', sans-serif;
+            font-size: 0.95rem;
+            color: var(--text-dark);
+            background: var(--milk-white);
+            transition: all 0.3s ease;
+            outline: none;
+        }
+
+        .form-group input:focus,
+        .form-group select:focus,
+        .form-group textarea:focus {
+            border-color: var(--gold);
+            box-shadow: 0 0 0 4px rgba(212, 175, 55, 0.1);
+            background: var(--pure-white);
+        }
+
+        .form-group textarea {
+            min-height: 140px;
+            resize: vertical;
+        }
+
+        .form-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 18px;
+        }
+
+        .form-submit {
+            width: 100%;
+            padding: 16px 30px;
+            background: linear-gradient(135deg, var(--deep-purple), var(--medium-purple));
+            color: var(--gold);
+            border: none;
+            border-radius: 12px;
+            font-family: 'Inter', sans-serif;
+            font-size: 0.95rem;
+            font-weight: 700;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            cursor: pointer;
+            transition: all 0.4s ease;
+            margin-top: 10px;
+        }
+
+        .form-submit:hover {
+            background: linear-gradient(135deg, var(--gold), var(--gold-dark));
+            color: var(--dark-purple);
+            transform: translateY(-3px);
+            box-shadow: 0 10px 30px var(--shadow-gold);
+        }
+
+        /* ========== FOOTER ========== */
+        .footer {
+            background: linear-gradient(135deg, #0d0820, var(--dark-purple));
+            padding: 80px 40px 30px;
+            color: rgba(255, 255, 255, 0.6);
+        }
+
+        .footer-main {
+            display: grid;
+            grid-template-columns: 1.5fr 1fr 1fr 1fr;
+            gap: 50px;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding-bottom: 50px;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+        }
+
+        .footer-brand img {
+            width: 80px;
+            height: 80px;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 2px solid var(--gold);
+            margin-bottom: 20px;
+        }
+
+        .footer-brand h3 {
+            font-family: 'Playfair Display', serif;
+            color: var(--gold);
+            font-size: 1.3rem;
+            margin-bottom: 5px;
+        }
+
+        .footer-brand .footer-title {
+            font-size: 0.75rem;
+            color: rgba(255, 255, 255, 0.4);
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            margin-bottom: 20px;
+            display: block;
+        }
+
+        .footer-brand p {
+            font-size: 0.88rem;
+            line-height: 1.8;
+            color: rgba(255, 255, 255, 0.5);
+        }
+
+        .footer-col h4 {
+            font-family: 'Playfair Display', serif;
+            color: var(--pure-white);
+            font-size: 1rem;
+            margin-bottom: 25px;
+            position: relative;
+            padding-bottom: 12px;
+        }
+
+        .footer-col h4::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 30px;
+            height: 2px;
+            background: var(--gold);
+        }
+
+        .footer-col ul {
+            list-style: none;
+        }
+
+        .footer-col ul li {
+            margin-bottom: 12px;
+        }
+
+        .footer-col ul li a {
+            color: rgba(255, 255, 255, 0.5);
+            text-decoration: none;
+            font-size: 0.88rem;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .footer-col ul li a:hover {
+            color: var(--gold);
+            padding-left: 5px;
+        }
+
+        .footer-col ul li a i {
+            font-size: 0.6rem;
+            color: var(--gold);
+        }
+
+        .footer-email-box {
+            background: rgba(212, 175, 55, 0.08);
+            border: 1px solid rgba(212, 175, 55, 0.2);
+            border-radius: 12px;
+            padding: 20px;
+            margin-top: 15px;
+        }
+
+        .footer-email-box i {
+            color: var(--gold);
+            margin-right: 8px;
+        }
+
+        .footer-email-box a {
+            color: var(--gold);
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 0.9rem;
+            word-break: break-all;
+        }
+
+        .footer-bottom {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding-top: 30px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 15px;
+        }
+
+        .footer-bottom p {
+            font-size: 0.8rem;
+            color: rgba(255, 255, 255, 0.35);
+        }
+
+        .footer-bottom-note {
+            font-size: 0.72rem;
+            color: rgba(255, 255, 255, 0.25);
+            font-style: italic;
+        }
+
+        /* ========== FLOATING EMAIL BUTTON ========== */
+        .floating-email {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            z-index: 9999;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            background: linear-gradient(135deg, var(--gold), var(--gold-dark));
+            color: var(--dark-purple);
+            padding: 14px 24px;
+            border-radius: 50px;
+            text-decoration: none;
+            font-weight: 700;
+            font-size: 0.85rem;
+            box-shadow: 0 8px 30px var(--shadow-gold);
+            transition: all 0.4s ease;
+            animation: floatEmail 3s ease-in-out infinite;
+        }
+
+        .floating-email:hover {
+            transform: translateY(-5px) scale(1.05);
+            box-shadow: 0 15px 40px rgba(212, 175, 55, 0.5);
+        }
+
+        @keyframes floatEmail {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-5px); }
+        }
+
+        .floating-email i {
+            font-size: 1.1rem;
+        }
+
+        /* ========== BACK TO TOP ========== */
+        .back-to-top {
+            position: fixed;
+            bottom: 30px;
+            left: 30px;
+            z-index: 9999;
+            width: 48px;
+            height: 48px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, var(--deep-purple), var(--medium-purple));
+            color: var(--gold);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-decoration: none;
+            font-size: 1.1rem;
+            box-shadow: 0 5px 20px var(--shadow-purple);
+            transition: all 0.4s ease;
+            opacity: 0;
+            visibility: hidden;
+        }
+
+        .back-to-top.visible {
+            opacity: 1;
+            visibility: visible;
+        }
+
+        .back-to-top:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 30px var(--shadow-purple);
+        }
+
+        /* ========== COUNTER ANIMATION ========== */
+        .counter-section {
+            padding: 80px 40px;
+            background: linear-gradient(135deg, var(--deep-purple), var(--dark-purple));
+        }
+
+        .counter-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 30px;
+            max-width: 1000px;
+            margin: 0 auto;
+        }
+
+        .counter-item {
+            text-align: center;
+            padding: 30px 20px;
+            border-radius: 20px;
+            background: rgba(255, 255, 255, 0.04);
+            border: 1px solid rgba(212, 175, 55, 0.1);
+            transition: all 0.4s ease;
+        }
+
+        .counter-item:hover {
+            background: rgba(255, 255, 255, 0.08);
+            transform: translateY(-5px);
+            border-color: rgba(212, 175, 55, 0.3);
+        }
+
+        .counter-number {
+            font-family: 'Playfair Display', serif;
+            font-size: 2.8rem;
+            font-weight: 900;
+            color: var(--gold);
+            display: block;
+            line-height: 1;
+            margin-bottom: 8px;
+        }
+
+        .counter-label {
+            font-size: 0.78rem;
+            color: rgba(255, 255, 255, 0.5);
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            font-weight: 600;
+        }
+
+        /* ========== EMAIL DOCUMENTATION BADGE ========== */
+        .email-doc-banner {
+            background: linear-gradient(135deg, #0d0820, var(--dark-purple));
+            padding: 50px 40px;
+            text-align: center;
+            border-top: 1px solid rgba(212, 175, 55, 0.1);
+            border-bottom: 1px solid rgba(212, 175, 55, 0.1);
+        }
+
+        .email-doc-content {
+            max-width: 800px;
+            margin: 0 auto;
+            display: flex;
+            align-items: center;
+            gap: 30px;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+
+        .email-doc-icon {
+            width: 70px;
+            height: 70px;
+            border-radius: 50%;
+            background: rgba(212, 175, 55, 0.1);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+        }
+
+        .email-doc-icon i {
+            font-size: 1.8rem;
+            color: var(--gold);
+        }
+
+        .email-doc-text h3 {
+            font-family: 'Playfair Display', serif;
+            color: var(--gold);
+            font-size: 1.2rem;
+            margin-bottom: 5px;
+        }
+
+        .email-doc-text p {
+            color: rgba(255, 255, 255, 0.5);
+            font-size: 0.9rem;
+            line-height: 1.7;
+        }
+
+        /* ========== ABOUT ME SECOND SECTION ========== */
+        .about-extended {
+            display: grid;
+            grid-template-columns: 1.3fr 1fr;
+            gap: 80px;
+            align-items: center;
+        }
+
+        .about-ext-content h2 {
+            font-family: 'Playfair Display', serif;
+            font-size: clamp(1.8rem, 3vw, 2.5rem);
+            color: var(--pure-white);
+            font-weight: 800;
+            margin-bottom: 20px;
+            line-height: 1.3;
+        }
+
+        .about-ext-content p {
+            color: rgba(255, 255, 255, 0.65);
+            font-size: 1rem;
+            line-height: 2;
+            margin-bottom: 18px;
+        }
+
+        .about-ext-image {
+            position: relative;
+        }
+
+        .about-ext-image img {
+            width: 100%;
+            max-width: 420px;
+            border-radius: 20px;
+            object-fit: cover;
+            border: 3px solid rgba(212, 175, 55, 0.3);
+            box-shadow: 0 30px 60px rgba(0, 0, 0, 0.4);
+        }
+
+        .about-ext-card {
+            position: absolute;
+            top: -25px;
+            right: -25px;
+            background: linear-gradient(135deg, var(--gold), var(--gold-dark));
+            color: var(--dark-purple);
+            padding: 15px 22px;
+            border-radius: 12px;
+            box-shadow: 0 10px 30px var(--shadow-gold);
+            animation: floatBadge 3s ease-in-out infinite;
+        }
+
+        .about-ext-card i {
+            font-size: 1.2rem;
+            margin-bottom: 5px;
+            display: block;
+        }
+
+        .about-ext-card span {
+            font-size: 0.7rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        /* ========== RESPONSIVE ========== */
+        @media (max-width: 1024px) {
+            .about-layout,
+            .about-extended,
+            .contact-layout {
+                grid-template-columns: 1fr;
+                gap: 50px;
+            }
+
+            .about-image-container {
+                text-align: center;
+            }
+
+            .about-ext-image {
+                text-align: center;
+            }
+
+            .process-steps {
+                grid-template-columns: repeat(3, 1fr);
+            }
+
+            .process-steps::before {
+                display: none;
+            }
+
+            .footer-main {
+                grid-template-columns: 1fr 1fr;
+            }
+
+            .counter-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        @media (max-width: 768px) {
+            .section {
+                padding: 80px 20px;
+            }
+
+            .nav-links {
+                display: none;
+                position: fixed;
+                top: 0;
+                left: 0;
+                width: 100%;
+                height: 100vh;
+                background: rgba(26, 15, 60, 0.98);
+                backdrop-filter: blur(20px);
+                flex-direction: column;
+                justify-content: center;
+                align-items: center;
+                gap: 20px;
+            }
+
+            .nav-links.active {
+                display: flex;
+            }
+
+            .hamburger {
+                display: flex;
+            }
+
+            .hero {
+                padding: 130px 20px 80px;
+            }
+
+            .hero-stats {
+                gap: 25px;
+                flex-wrap: wrap;
+            }
+
+            .truth-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .services-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .testimonials-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .process-steps {
+                grid-template-columns: 1fr;
+                gap: 30px;
+            }
+
+            .about-features {
+                grid-template-columns: 1fr;
+            }
+
+            .methodology-item:nth-child(odd),
+            .methodology-item:nth-child(even) {
+                padding: 0 0 0 50px;
+                text-align: left;
+                flex-direction: row;
+            }
+
+            .methodology-timeline::before {
+                left: 10px;
+            }
+
+            .methodology-dot {
+                left: 10px;
+                transform: translateX(-50%);
+            }
+
+            .why-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .form-row {
+                grid-template-columns: 1fr;
+            }
+
+            .footer-main {
+                grid-template-columns: 1fr;
+                gap: 35px;
+            }
+
+            .footer-bottom {
+                flex-direction: column;
+                text-align: center;
+            }
+
+            .floating-email span {
+                display: none;
+            }
+
+            .floating-email {
+                padding: 14px;
+                border-radius: 50%;
+            }
+
+            .contact-form-wrapper {
+                padding: 30px 20px;
+            }
+
+            .email-doc-content {
+                flex-direction: column;
+                text-align: center;
+            }
+
+            .hero-cta-group {
+                flex-direction: column;
+                align-items: center;
+            }
+
+            .counter-grid {
+                grid-template-columns: repeat(2, 1fr);
+                gap: 15px;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .hero h1 {
+                font-size: 2rem;
+            }
+
+            .nav-container {
+                padding: 0 20px;
+            }
+
+            .hero-stats {
+                flex-direction: column;
+                gap: 20px;
+            }
+
+            .about-badge-float {
+                right: 0;
+                bottom: -10px;
+            }
+
+            .about-ext-card {
+                right: 0;
+                top: -15px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- ========== PRELOADER ========== -->
+    <div id="preloader">
+        <img src="John book expert logo.png" alt="John Book Expert" class="preloader-logo">
+        <div class="preloader-text">John Book Expert</div>
+        <div class="preloader-bar-container">
+            <div class="preloader-bar"></div>
+        </div>
+    </div>
+
+    <!-- ========== FLOATING EMAIL BUTTON ========== -->
+    <a href="mailto:johnbookexperts@gmail.com" class="floating-email" title="Email John Book Expert">
+        <i class="fas fa-envelope"></i>
+        <span>Email Me</span>
+    </a>
+
+    <!-- ========== BACK TO TOP ========== -->
+    <a href="#top" class="back-to-top" id="backToTop" title="Back to Top">
+        <i class="fas fa-chevron-up"></i>
+    </a>
+
+    <!-- ========== NAVIGATION ========== -->
+    <nav class="navbar" id="navbar">
+        <div class="nav-container">
+            <a href="#top" class="nav-logo">
+                <img src="John book expert logo.png" alt="John Book Expert Logo">
+                <div class="nav-logo-text">
+                    <span class="nav-logo-name">John Book Expert</span>
+                    <span class="nav-logo-title">Book Visibility Specialist</span>
+                </div>
+            </a>
+
+            <ul class="nav-links" id="navLinks">
+                <li><a href="#home">Home</a></li>
+                <li><a href="#about">About</a></li>
+                <li><a href="#services">Services</a></li>
+                <li><a href="#methodology">Process</a></li>
+                <li><a href="#featured">Featured Authors</a></li>
+                <li><a href="#contact" class="nav-cta"><i class="fas fa-envelope"></i> Work With Me</a></li>
+            </ul>
+
+            <div class="hamburger" id="hamburger">
+                <span></span>
+                <span></span>
+                <span></span>
+            </div>
+        </div>
+    </nav>
+
+    <!-- ========== HERO SECTION ========== -->
+    <section class="hero" id="top" data-section="home">
+        <div class="hero-particles" id="heroParticles"></div>
+        <div class="hero-glow"></div>
+
+        <div class="hero-content">
+            <div class="hero-badge">
+                <i class="fas fa-crown"></i>
+                <span>Book Visibility & Positioning Specialist</span>
+            </div>
+
+            <h1>
+                Your Book Was Written<br>to Be Read.
+                <span class="gold-text">Let's Make Sure It Is.</span>
+            </h1>
+
+            <p class="hero-subtitle">
+                You wrote the book. You published it. But nobody is finding it. That is not a writing problem. That is a visibility problem. And visibility is exactly what I fix.
+            </p>
+
+            <p class="hero-description">
+                I am John Book Expert — a specialist in book visibility, SEO optimization, strategic positioning, and authority architecture. I work with serious authors who are ready to transform their books from hidden manuscripts into discovered, positioned, and profitable authority assets.
+            </p>
+
+            <div class="hero-cta-group">
+                <a href="#contact" class="btn-primary">
+                    <i class="fas fa-envelope"></i>
+                    Request Project Consultation
+                </a>
+                <a href="#services" class="btn-secondary">
+                    <i class="fas fa-arrow-right"></i>
+                    Explore Services
+                </a>
+            </div>
+
+            <div class="hero-stats">
+                <div class="hero-stat">
+                    <span class="hero-stat-number" data-target="150">0</span>
+                    <span class="hero-stat-label">Authors Served</span>
+                </div>
+                <div class="hero-stat">
+                    <span class="hero-stat-number" data-target="6">0</span>
+                    <span class="hero-stat-label">Core Services</span>
+                </div>
+                <div class="hero-stat">
+                    <span class="hero-stat-number" data-target="98">0</span>
+                    <span class="hero-stat-label">% Client Satisfaction</span>
+                </div>
+                <div class="hero-stat">
+                    <span class="hero-stat-number" data-target="100">0</span>
+                    <span class="hero-stat-label">% Email Documented</span>
+                </div>
+            </div>
+        </div>
+
+        <div class="hero-scroll-indicator">
+            <a href="#truth"><i class="fas fa-chevron-down"></i></a>
+        </div>
+    </section>
+
+    <!-- ========== TRUST BADGES ========== -->
+    <div class="trust-section" data-aos="fade-up">
+        <div class="trust-badges">
+            <div class="trust-badge">
+                <i class="fas fa-shield-alt"></i>
+                <span>100% Documented</span>
+            </div>
+            <div class="trust-badge">
+                <i class="fas fa-lock"></i>
+                <span>Secure Communication</span>
+            </div>
+            <div class="trust-badge">
+                <i class="fas fa-file-contract"></i>
+                <span>Written Agreements</span>
+            </div>
+            <div class="trust-badge">
+                <i class="fas fa-handshake"></i>
+                <span>Accountable Process</span>
+            </div>
+            <div class="trust-badge">
+                <i class="fas fa-award"></i>
+                <span>Expert Level Service</span>
+            </div>
+            <div class="trust-badge">
+                <i class="fas fa-check-double"></i>
+                <span>Proven Results</span>
+            </div>
+        </div>
+    </div>
+
+    <!-- ========== HARD TRUTH SECTION ========== -->
+    <section class="section section-dark" id="truth">
+        <div class="container">
+            <div class="section-header" data-aos="fade-up">
+                <span class="section-label light"><i class="fas fa-diamond"></i> The Hard Truth <i class="fas fa-diamond"></i></span>
+                <h2 class="section-title light">The Publishing Industry Has Changed Completely.<br>Most Authors Have Not Been Told.</h2>
+                <div class="gold-divider"></div>
+                <p class="section-subtitle light">Over four million books are published every single year. Amazon alone carries more than forty-eight million titles. If your book does not have a visibility infrastructure — it does not exist to readers.</p>
+            </div>
+
+            <div class="truth-grid">
+                <div class="truth-card" data-aos="fade-up" data-aos-delay="100">
+                    <div class="truth-number">01</div>
+                    <h3>Most Books Fail Because of Poor Discoverability — Not Poor Writing</h3>
+                    <p>Your book could be the most brilliantly written work in its genre and still generate zero sales if the metadata is weak, the keywords are wrong, the categories are misaligned, and the positioning is unclear. Quality alone does not create visibility. Infrastructure creates visibility.</p>
+                </div>
+
+                <div class="truth-card" data-aos="fade-up" data-aos-delay="200">
+                    <div class="truth-number">02</div>
+                    <h3>Amazon Is Not a Bookstore — It Is a Search Engine</h3>
+                    <p>Amazon responds to specific signals — keyword relevance, category alignment, sales velocity, review patterns, metadata structure, and dozens of other factors most authors have never heard of. If you do not optimize for the algorithm, you are whispering in a room full of people shouting.</p>
+                </div>
+
+                <div class="truth-card" data-aos="fade-up" data-aos-delay="300">
+                    <div class="truth-number">03</div>
+                    <h3>Positioning Determines Sales More Than Quality Does</h3>
+                    <p>The books that dominate their categories are not always the best books. They are the best positioned books. They are in the right category, using the right keywords, speaking to the right reader with the right language at the right moment. Positioning is engineered — not accidental.</p>
+                </div>
+
+                <div class="truth-card" data-aos="fade-up" data-aos-delay="100">
+                    <div class="truth-number">04</div>
+                    <h3>An Author Without Authority Is Just Another Name on a Cover</h3>
+                    <p>Readers do not just buy books. They buy authors. They buy credibility. They buy trust. Without media presence, magazine features, and professional positioning, even if a reader stumbles upon your book, they have no reason to trust it enough to purchase it. Authority is built intentionally.</p>
+                </div>
+
+                <div class="truth-card" data-aos="fade-up" data-aos-delay="200">
+                    <div class="truth-number">05</div>
+                    <h3>The Audiobook Market Is Exploding — And Most Authors Are Missing It</h3>
+                    <p>The global audiobook industry is worth billions and continues to grow at rates traditional publishing cannot match. Listeners are loyal, high-spending, and hungry for content. If your book does not exist in audio format, you are invisible to an enormous and rapidly growing market.</p>
+                </div>
+
+                <div class="truth-card" data-aos="fade-up" data-aos-delay="300">
+                    <div class="truth-number">06</div>
+                    <h3>Your Book Description Is Either Selling for You — Or Losing Sales for You</h3>
+                    <p>Every reader who reaches your book's sales page makes a decision in seconds. Your description either compels them to buy or allows them to leave. Most book descriptions fail at both search optimization and reader conversion simultaneously. This is one of the most fixable problems in publishing.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ========== ABOUT SECTION ========== -->
+    <section class="section section-light" id="about">
+        <div class="container">
+            <div class="about-layout">
+                <div class="about-image-container" data-aos="fade-right">
+                    <img src="John book expert logo.png" alt="John Book Expert - Book Visibility Specialist" class="about-image">
+                    <div class="about-image-decoration"></div>
+                    <div class="about-badge-float">
+                        <span class="badge-number">100%</span>
+                        <span class="badge-text">Email Documented</span>
+                    </div>
+                </div>
+
+                <div class="about-content" data-aos="fade-left">
+                    <span class="section-label"><i class="fas fa-diamond"></i> About Me <i class="fas fa-diamond"></i></span>
+                    <h2>I Did Not Start Here.<br>But This Is Exactly Where<br>I Was <span class="highlight">Meant to Be.</span></h2>
+
+                    <p>My name is John Book Expert. I am a Book Visibility and Positioning Specialist — and everything I do professionally is oriented around a single purpose: making sure that books that deserve to be read actually get read — at scale, sustainably, and with the authority infrastructure that makes the author's name as trusted as the book itself.</p>
+
+                    <p>My expertise spans the complete ecosystem of modern book visibility and author marketing. I work at the intersection of publishing industry intelligence, search engine optimization, market positioning strategy, reader psychology, media authority building, and multi-format content expansion.</p>
+
+                    <div class="about-philosophy">
+                        <p>"Every book that was written with genuine purpose and genuine expertise deserves a genuine opportunity to be discovered by the readers it was written for. Visibility is not luck. It is engineered. It is structured. It is intentional."</p>
+                    </div>
+
+                    <p>I approach every book I work with from a fundamental premise: deserving visibility and having visibility are two completely different things. In the current publishing landscape, visibility is not granted on the basis of quality. It is built — deliberately, strategically, and with expert precision.</p>
+
+                    <div class="about-features">
+                        <div class="about-feature">
+                            <i class="fas fa-check-circle"></i>
+                            <span>Custom Visibility Strategies</span>
+                        </div>
+                        <div class="about-feature">
+                            <i class="fas fa-check-circle"></i>
+                            <span>100% Email Documented</span>
+                        </div>
+                        <div class="about-feature">
+                            <i class="fas fa-check-circle"></i>
+                            <span>Selective Project Acceptance</span>
+                        </div>
+                        <div class="about-feature">
+                            <i class="fas fa-check-circle"></i>
+                            <span>Long-Term Results Focused</span>
+                        </div>
+                        <div class="about-feature">
+                            <i class="fas fa-check-circle"></i>
+                            <span>Author-Specific Research</span>
+                        </div>
+                        <div class="about-feature">
+                            <i class="fas fa-check-circle"></i>
+                            <span>Full Accountability Standard</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ========== ABOUT EXTENDED SECTION ========== -->
+    <section class="section section-dark">
+        <div class="container">
+            <div class="about-extended">
+                <div class="about-ext-content" data-aos="fade-right">
+                    <span class="section-label light"><i class="fas fa-diamond"></i> My Commitment <i class="fas fa-diamond"></i></span>
+                    <h2>When You Bring Your Book to Me, You Are Engaging a Professional Who Will Treat It With the Same Seriousness You Brought to Writing It.</h2>
+
+                    <p>I will study your book carefully. I will analyze your market thoroughly. I will build your visibility strategy specifically. I will execute that strategy professionally. I will document everything completely. And I will deliver results that you can see, measure, and build upon.</p>
+
+                    <p>I conduct all project communications exclusively through documented email. Every agreement is written and saved. Every update is traceable and accountable. Every deliverable has a documented record. There is zero room for miscommunication. Both parties are always protected.</p>
+
+                    <p>This approach protects you as a client. It holds me accountable as a professional. And it creates a permanent, retrievable record of everything that was done on your behalf — a record you can reference, build upon, and share with any future collaborators who work on your book.</p>
+
+                    <p>I have worked with debut authors launching their first book, experienced authors repositioning their backlist, non-fiction authors building authority in competitive niches, fiction authors expanding into audiobook markets, and authors seeking magazine and media features. What unites them all is a common characteristic — they are serious about their work and ready to invest in professional expertise.</p>
+                </div>
+
+                <div class="about-ext-image" data-aos="fade-left">
+                    <img src="John book expert logo.png" alt="John Book Expert Profile">
+                    <div class="about-ext-card">
+                        <i class="fas fa-crown"></i>
+                        <span>Premium Service</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ========== SERVICES SECTION ========== -->
+    <section class="section section-gradient" id="services">
+        <div class="container">
+            <div class="section-header" data-aos="fade-up">
+                <span class="section-label"><i class="fas fa-diamond"></i> Services <i class="fas fa-diamond"></i></span>
+                <h2 class="section-title dark">Book Visibility & Authority Services</h2>
+                <div class="gold-divider"></div>
+                <p class="section-subtitle dark">Comprehensive. Strategic. Deeply Professional. Specifically designed for authors who are serious about their book's long-term success and market dominance.</p>
+            </div>
+
+            <div class="services-grid">
+                <!-- Service 1 -->
+                <div class="service-card" data-aos="fade-up" data-aos-delay="100">
+                    <div class="service-icon">
+                        <i class="fas fa-chart-line"></i>
+                    </div>
+                    <h3>Book Visibility & SEO Optimization</h3>
+                    <p>A comprehensive, systematic optimization of every signal that Amazon, Google, and other discovery platforms use to evaluate your book's relevance, authority, and search visibility. This is the foundation of everything.</p>
+                    <ul class="service-features">
+                        <li><i class="fas fa-check"></i> Full Amazon SEO audit and optimization</li>
+                        <li><i class="fas fa-check"></i> Deep keyword research and strategic implementation</li>
+                        <li><i class="fas fa-check"></i> Title, subtitle, and metadata optimization</li>
+                        <li><i class="fas fa-check"></i> Category and subcategory repositioning</li>
+                        <li><i class="fas fa-check"></i> Book description rewrite — SEO and conversion optimized</li>
+                        <li><i class="fas fa-check"></i> Backend keyword restructuring</li>
+                        <li><i class="fas fa-check"></i> Multi-platform discoverability expansion</li>
+                        <li><i class="fas fa-check"></i> Sales page conversion optimization</li>
+                    </ul>
+                    <a href="#contact" class="service-cta">Inquire About This Service <i class="fas fa-arrow-right"></i></a>
+                </div>
+
+                <!-- Service 2 -->
+                <div class="service-card" data-aos="fade-up" data-aos-delay="200">
+                    <div class="service-icon">
+                        <i class="fas fa-crosshairs"></i>
+                    </div>
+                    <h3>Book Positioning Strategy</h3>
+                    <p>Positioning is the fundamental strategic question that determines everything about your book's commercial success. I conduct deep market analysis and build complete positioning strategies that place your book exactly where it can compete and win.</p>
+                    <ul class="service-features">
+                        <li><i class="fas fa-check"></i> Comprehensive market landscape analysis</li>
+                        <li><i class="fas fa-check"></i> Target reader profiling and audience mapping</li>
+                        <li><i class="fas fa-check"></i> Unique value proposition development</li>
+                        <li><i class="fas fa-check"></i> Competitive differentiation strategy</li>
+                        <li><i class="fas fa-check"></i> Category positioning roadmap</li>
+                        <li><i class="fas fa-check"></i> Pricing strategy analysis</li>
+                        <li><i class="fas fa-check"></i> Launch or relaunch positioning strategy</li>
+                        <li><i class="fas fa-check"></i> Long-term positioning roadmap</li>
+                    </ul>
+                    <a href="#contact" class="service-cta">Inquire About This Service <i class="fas fa-arrow-right"></i></a>
+                </div>
+
+                <!-- Service 3 -->
+                <div class="service-card" data-aos="fade-up" data-aos-delay="300">
+                    <div class="service-icon">
+                        <i class="fas fa-pen-fancy"></i>
+                    </div>
+                    <h3>Developmental Editing</h3>
+                    <p>Developmental editing operates at the architectural level of your manuscript — examining deep structure, logical flow, chapter organization, pacing, market alignment, and the overall reader experience from beginning to end.</p>
+                    <ul class="service-features">
+                        <li><i class="fas fa-check"></i> Full manuscript structural analysis</li>
+                        <li><i class="fas fa-check"></i> Chapter-by-chapter developmental feedback</li>
+                        <li><i class="fas fa-check"></i> Market alignment review</li>
+                        <li><i class="fas fa-check"></i> Argument and logic flow analysis (non-fiction)</li>
+                        <li><i class="fas fa-check"></i> Narrative architecture analysis (fiction)</li>
+                        <li><i class="fas fa-check"></i> Reader experience optimization</li>
+                        <li><i class="fas fa-check"></i> Comprehensive revision roadmap</li>
+                        <li><i class="fas fa-check"></i> Market-ready manuscript guidance</li>
+                    </ul>
+                    <a href="#contact" class="service-cta">Inquire About This Service <i class="fas fa-arrow-right"></i></a>
+                </div>
+
+                <!-- Service 4 -->
+                <div class="service-card" data-aos="fade-up" data-aos-delay="100">
+                    <div class="service-icon">
+                        <i class="fas fa-headphones-alt"></i>
+                    </div>
+                    <h3>Audiobook Expansion Strategy</h3>
+                    <p>The global audiobook market has experienced sustained, dramatic growth for over a decade. If your book does not exist in audio format, you are completely invisible to an enormous and rapidly growing market of loyal, high-spending listeners.</p>
+                    <ul class="service-features">
+                        <li><i class="fas fa-check"></i> Audiobook market feasibility analysis</li>
+                        <li><i class="fas fa-check"></i> Production format recommendation</li>
+                        <li><i class="fas fa-check"></i> Platform distribution strategy</li>
+                        <li><i class="fas fa-check"></i> Audiobook metadata and SEO optimization</li>
+                        <li><i class="fas fa-check"></i> Audiobook launch strategy</li>
+                        <li><i class="fas fa-check"></i> Long-term promotional strategy</li>
+                        <li><i class="fas fa-check"></i> Revenue stream structuring</li>
+                        <li><i class="fas fa-check"></i> Multi-platform distribution planning</li>
+                    </ul>
+                    <a href="#contact" class="service-cta">Inquire About This Service <i class="fas fa-arrow-right"></i></a>
+                </div>
+
+                <!-- Service 5 -->
+                <div class="service-card" data-aos="fade-up" data-aos-delay="200">
+                    <div class="service-icon">
+                        <i class="fas fa-film"></i>
+                    </div>
+                    <h3>Book Trailer Production</h3>
+                    <p>A professionally produced book trailer is one of the most powerful marketing assets an author can possess — a two-minute opportunity to communicate the tone, stakes, emotion, and value of your book in a way no written description can achieve.</p>
+                    <ul class="service-features">
+                        <li><i class="fas fa-check"></i> Book concept consultation and creative brief</li>
+                        <li><i class="fas fa-check"></i> Strategic script development</li>
+                        <li><i class="fas fa-check"></i> Visual narrative structuring</li>
+                        <li><i class="fas fa-check"></i> Professional production coordination</li>
+                        <li><i class="fas fa-check"></i> Platform optimization (YouTube, social, web)</li>
+                        <li><i class="fas fa-check"></i> Distribution strategy for maximum reach</li>
+                        <li><i class="fas fa-check"></i> Long-term marketing asset creation</li>
+                        <li><i class="fas fa-check"></i> Multi-format video delivery</li>
+                    </ul>
+                    <a href="#contact" class="service-cta">Inquire About This Service <i class="fas fa-arrow-right"></i></a>
+                </div>
+
+                <!-- Service 6 -->
+                <div class="service-card" data-aos="fade-up" data-aos-delay="300">
+                    <div class="service-icon">
+                        <i class="fas fa-trophy"></i>
+                    </div>
+                    <h3>Authority & Magazine Feature</h3>
+                    <p>Authority is not given. It is built — deliberately, systematically, and over time — through strategic media presence, publication features, professional positioning, and consistent cultivation of credibility signals.</p>
+                    <ul class="service-features">
+                        <li><i class="fas fa-check"></i> Author authority brand analysis and development</li>
+                        <li><i class="fas fa-check"></i> Professional author bio development</li>
+                        <li><i class="fas fa-check"></i> Complete media kit creation</li>
+                        <li><i class="fas fa-check"></i> Magazine and publication feature strategy</li>
+                        <li><i class="fas fa-check"></i> Article and feature placement coordination</li>
+                        <li><i class="fas fa-check"></i> Author interview positioning</li>
+                        <li><i class="fas fa-check"></i> Credibility signal building</li>
+                        <li><i class="fas fa-check"></i> Long-term authority roadmap</li>
+                    </ul>
+                    <a href="#contact" class="service-cta">Inquire About This Service <i class="fas fa-arrow-right"></i></a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ========== EMAIL DOCUMENTATION BANNER ========== -->
+    <div class="email-doc-banner" data-aos="fade-up">
+        <div class="email-doc-content">
+            <div class="email-doc-icon">
+                <i class="fas fa-envelope-open-text"></i>
+            </div>
+            <div class="email-doc-text">
+                <h3>All Projects Are 100% Email Documented</h3>
+                <p>Every communication, agreement, strategy outline, progress update, and deliverable is conducted exclusively via documented email correspondence — ensuring complete transparency, full accountability, and professional integrity at every stage of every engagement.</p>
+            </div>
+            <div class="email-doc-icon">
+                <i class="fas fa-shield-alt"></i>
+            </div>
+        </div>
+    </div>
+
+    <!-- ========== METHODOLOGY / PROCESS ========== -->
+    <section class="section section-light" id="methodology">
+        <div class="container">
+            <div class="section-header" data-aos="fade-up">
+                <span class="section-label"><i class="fas fa-diamond"></i> My Process <i class="fas fa-diamond"></i></span>
+                <h2 class="section-title dark">A Structured, Documented, Professional Process<br>From First Email to Final Delivery</h2>
+                <div class="gold-divider"></div>
+                <p class="section-subtitle dark">Every project follows a clear, structured process built around documentation, accountability, and professional communication.</p>
+            </div>
+
+            <div class="process-steps" data-aos="fade-up">
+                <div class="process-step">
+                    <div class="process-step-number"><span>1</span></div>
+                    <h4>Project Inquiry</h4>
+                    <p>You submit your detailed project inquiry via email with your book details, challenges, and goals.</p>
+                </div>
+
+                <div class="process-step">
+                    <div class="process-step-number"><span>2</span></div>
+                    <h4>Personal Evaluation</h4>
+                    <p>I personally review every inquiry and prepare a thoughtful, detailed strategy response within 48 hours.</p>
+                </div>
+
+                <div class="process-step">
+                    <div class="process-step-number"><span>3</span></div>
+                    <h4>Strategy Confirmation</h4>
+                    <p>We align on services, outcomes, timeline, and deliverables. Everything confirmed in writing via email.</p>
+                </div>
+
+                <div class="process-step">
+                    <div class="process-step-number"><span>4</span></div>
+                    <h4>Documented Execution</h4>
+                    <p>Work begins with regular documented email updates so you always know exactly where your project stands.</p>
+                </div>
+
+                <div class="process-step">
+                    <div class="process-step-number"><span>5</span></div>
+                    <h4>Results & Delivery</h4>
+                    <p>Every deliverable submitted via email with full written documentation of what was built and why.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ========== COUNTER SECTION ========== -->
+    <section class="counter-section" data-aos="fade-up">
+        <div class="counter-grid">
+            <div class="counter-item">
+                <span class="counter-number" data-target="150">0</span>
+                <span class="counter-label">Authors Served</span>
+            </div>
+            <div class="counter-item">
+                <span class="counter-number" data-target="500">0</span>
+                <span class="counter-label">Projects Delivered</span>
+            </div>
+            <div class="counter-item">
+                <span class="counter-number" data-target="98">0</span>
+                <span class="counter-label">% Satisfaction Rate</span>
+            </div>
+            <div class="counter-item">
+                <span class="counter-number" data-target="100">0</span>
+                <span class="counter-label">% Documented</span>
+            </div>
+        </div>
+    </section>
+
+    <!-- ========== WHY ME SECTION ========== -->
+    <section class="section section-cream">
+        <div class="container">
+            <div class="section-header" data-aos="fade-up">
+                <span class="section-label"><i class="fas fa-diamond"></i> The Difference <i class="fas fa-diamond"></i></span>
+                <h2 class="section-title dark">Why Authors Who Are Serious<br>Choose to Work With Me</h2>
+                <div class="gold-divider"></div>
+            </div>
+
+            <div class="why-grid">
+                <div class="why-card" data-aos="fade-up" data-aos-delay="100">
+                    <div class="why-icon"><i class="fas fa-fingerprint"></i></div>
+                    <h3>Book-Specific Strategy</h3>
+                    <p>I do not apply the same strategy to every author. I study your book specifically, analyze your market specifically, and build a strategy designed for your book — not recycled from someone else's.</p>
+                </div>
+
+                <div class="why-card" data-aos="fade-up" data-aos-delay="200">
+                    <div class="why-icon"><i class="fas fa-file-signature"></i></div>
+                    <h3>Complete Documentation</h3>
+                    <p>Every decision is recorded in writing. Every agreement is traceable and retrievable. Every deliverable comes with full documentation. There are no verbal commitments that evaporate.</p>
+                </div>
+
+                <div class="why-card" data-aos="fade-up" data-aos-delay="300">
+                    <div class="why-icon"><i class="fas fa-balance-scale"></i></div>
+                    <h3>Art Meets Commerce</h3>
+                    <p>I understand what makes a book valuable as a piece of writing and what makes it successful commercially. I build the bridge between the two — where successful books are truly built.</p>
+                </div>
+
+                <div class="why-card" data-aos="fade-up" data-aos-delay="100">
+                    <div class="why-icon"><i class="fas fa-infinity"></i></div>
+                    <h3>Long-Term Results</h3>
+                    <p>My work is designed to create lasting, compounding visibility infrastructure — the kind that continues delivering results long after our engagement has concluded. Not short-term spikes.</p>
+                </div>
+
+                <div class="why-card" data-aos="fade-up" data-aos-delay="200">
+                    <div class="why-icon"><i class="fas fa-gem"></i></div>
+                    <h3>Selective Acceptance</h3>
+                    <p>I only take on projects where I am confident I can deliver genuine value — because my reputation is built on results, not volume. This selectivity is integrity, not arrogance.</p>
+                </div>
+
+                <div class="why-card" data-aos="fade-up" data-aos-delay="300">
+                    <div class="why-icon"><i class="fas fa-envelope-square"></i></div>
+                    <h3>Email-Only Professional Standard</h3>
+                    <p>All project communications are conducted via documented email — ensuring clarity, accountability, and complete protection for both parties throughout every stage of every project.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ========== FEATURED AUTHORS / TESTIMONIALS ========== -->
+    <section class="section section-dark" id="featured">
+        <div class="container">
+            <div class="section-header" data-aos="fade-up">
+                <span class="section-label light"><i class="fas fa-diamond"></i> Featured Authors <i class="fas fa-diamond"></i></span>
+                <h2 class="section-title light">Real Authors. Real Results.<br>Real Visibility Built.</h2>
+                <div class="gold-divider"></div>
+                <p class="section-subtitle light">These are authors who trusted the process. Who submitted their project. Who committed to a professional visibility strategy. And whose books are now positioned, discovered, and selling.</p>
+            </div>
+
+            <div class="testimonials-grid">
+                <!-- Testimonial 1 — Crystal Schwanke -->
+                <div class="testimonial-card" data-aos="fade-up" data-aos-delay="100">
+                    <div class="testimonial-quote-icon">"</div>
+                    <p class="testimonial-text">Working with John was a transformative experience for my book's visibility. His strategic approach to SEO optimization and market positioning completely changed how readers discover my work. Every step was documented, every decision was explained, and the results speak for themselves. My book went from invisible to discoverable.</p>
+
+                    <div class="testimonial-author-info">
+                        <img src="Cry.jfif" alt="Crystal Schwanke - Featured Author" class="testimonial-author-pic">
+                        <div class="testimonial-author-details">
+                            <h4>Crystal Schwanke</h4>
+                            <span>Published Author</span>
+                        </div>
+                    </div>
+
+                    <div class="testimonial-book-section">
+                        <a href="https://www.amazon.com/s?k=Crystal+Schwanke" target="_blank" rel="noopener noreferrer" class="testimonial-book-link" title="View on Amazon">
+                            <img src="ca image.jpg" alt="Crystal Schwanke Book" class="testimonial-book-img">
+                        </a>
+                        <div class="testimonial-book-details">
+                            <h5>Crystal's Book</h5>
+                            <span>Available on Amazon</span>
+                            <a href="https://www.amazon.com/s?k=Crystal+Schwanke" target="_blank" rel="noopener noreferrer" class="amazon-badge">
+                                <img src="https://upload.wikimedia.org/wikipedia/commons/a/a9/Amazon_logo.svg" alt="Amazon">
+                                <span>View on Amazon</span>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Testimonial 2 — Julie Caplin -->
+                <div class="testimonial-card" data-aos="fade-up" data-aos-delay="200">
+                    <div class="testimonial-quote-icon">"</div>
+                    <p class="testimonial-text">John's expertise in book positioning strategy is unmatched. He didn't just optimize my book's metadata — he rebuilt my entire visibility infrastructure from the ground up. The documentary email process gave me complete confidence throughout the project. I knew exactly what was happening, why it was happening, and what results to expect.</p>
+
+                    <div class="testimonial-author-info">
+                        <img src="Jul.jfif" alt="Julie Caplin - Featured Author" class="testimonial-author-pic">
+                        <div class="testimonial-author-details">
+                            <h4>Julie Caplin</h4>
+                            <span>Bestselling Author</span>
+                        </div>
+                    </div>
+
+                    <div class="testimonial-book-section">
+                        <a href="https://www.amazon.com/Julie-Caplin/e/B01LXUGGXO" target="_blank" rel="noopener noreferrer" class="testimonial-book-link" title="View on Amazon">
+                            <img src="Julie 2.jpg" alt="Julie Caplin Book" class="testimonial-book-img">
+                        </a>
+                        <div class="testimonial-book-details">
+                            <h5>Julie's Book</h5>
+                            <span>Available on Amazon</span>
+                            <a href="https://www.amazon.com/Julie-Caplin/e/B01LXUGGXO" target="_blank" rel="noopener noreferrer" class="amazon-badge">
+                                <img src="https://upload.wikimedia.org/wikipedia/commons/a/a9/Amazon_logo.svg" alt="Amazon">
+                                <span>View on Amazon</span>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Testimonial 3 — Sally Hopgood -->
+                <div class="testimonial-card" data-aos="fade-up" data-aos-delay="300">
+                    <div class="testimonial-quote-icon">"</div>
+                    <p class="testimonial-text">Before working with John, my book was lost in a sea of millions. His authority building strategy and magazine feature placement completely elevated my professional profile. The email-only communication style was actually a huge benefit — I have a documented record of every decision and deliverable. Professional excellence at every level.</p>
+
+                    <div class="testimonial-author-info">
+                        <img src="Sally.jfif" alt="Sally Hopgood - Featured Author" class="testimonial-author-pic">
+                        <div class="testimonial-author-details">
+                            <h4>Sally Hopgood</h4>
+                            <span>Published Author</span>
+                        </div>
+                    </div>
+
+                    <div class="testimonial-book-section">
+                        <a href="https://www.amazon.com/s?k=Sally+Hopgood" target="_blank" rel="noopener noreferrer" class="testimonial-book-link" title="View on Amazon">
+                            <img src="Sally 5.jpg" alt="Sally Hopgood Book" class="testimonial-book-img">
+                        </a>
+                        <div class="testimonial-book-details">
+                            <h5>Sally's Book</h5>
+                            <span>Available on Amazon</span>
+                            <a href="https://www.amazon.com/s?k=Sally+Hopgood" target="_blank" rel="noopener noreferrer" class="amazon-badge">
+                                <img src="https://upload.wikimedia.org/wikipedia/commons/a/a9/Amazon_logo.svg" alt="Amazon">
+                                <span>View on Amazon</span>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ========== CTA BANNER ========== -->
+    <div class="cta-banner" data-aos="fade-up">
+        <div class="cta-content">
+            <h2>Your Book Has Already Been Written.<br>Now It Needs to Be <span style="color: var(--gold);">Found.</span></h2>
+            <p>Every day your book sits undiscovered is a day a reader who needed it found someone else's instead. The authors who succeed do not wait. They act. They invest in the right strategy. They build the right infrastructure.</p>
+
+            <div class="cta-email-display">
+                <i class="fas fa-envelope"></i>
+                <a href="mailto:johnbookexperts@gmail.com">johnbookexperts@gmail.com</a>
+            </div>
+
+            <p style="font-size: 0.85rem; color: rgba(255,255,255,0.4); margin-top: 10px;">Subject Line: I Am Ready to Build My Book's Visibility</p>
+
+            <div style="margin-top: 30px;">
+                <a href="#contact" class="btn-primary"><i class="fas fa-paper-plane"></i> Send Your Inquiry Now</a>
+            </div>
+        </div>
+    </div>
+
+    <!-- ========== CONTACT / WORK WITH ME ========== -->
+    <section class="section section-light" id="contact">
+        <div class="container">
+            <div class="section-header" data-aos="fade-up">
+                <span class="section-label"><i class="fas fa-diamond"></i> Work With Me <i class="fas fa-diamond"></i></span>
+                <h2 class="section-title dark">This Is Where Your Book's<br>Trajectory Changes.</h2>
+                <div class="gold-divider"></div>
+                <p class="section-subtitle dark">If you are a serious author ready to invest in professional visibility strategy — this form goes directly to my inbox. I personally read every inquiry and respond within 48 hours.</p>
+            </div>
+
+            <div class="contact-layout">
+                <div class="contact-info" data-aos="fade-right">
+                    <h3>Let's Build Your Book's Visibility Together</h3>
+                    <p>I work with authors who are serious about their book's long-term commercial success and prepared to approach visibility strategy with the same level of commitment they brought to writing the book itself. If that describes you — I want to hear from you.</p>
+
+                    <p>All projects are accepted selectively based on alignment, readiness, and strategic fit. I evaluate every inquiry on the basis of the quality and seriousness of the author's work, the readiness to commit to a professional process, and the potential for meaningful, documentable results.</p>
+
+                    <div class="contact-detail">
+                        <div class="contact-detail-icon">
+                            <i class="fas fa-envelope"></i>
+                        </div>
+                        <div class="contact-detail-text">
+                            <h4>Email Me Directly</h4>
+                            <a href="mailto:johnbookexperts@gmail.com">johnbookexperts@gmail.com</a>
+                        </div>
+                    </div>
+
+                    <div class="contact-detail">
+                        <div class="contact-detail-icon">
+                            <i class="fas fa-clock"></i>
+                        </div>
+                        <div class="contact-detail-text">
+                            <h4>Response Time</h4>
+                            <span>Within 48 Hours — Guaranteed</span>
+                        </div>
+                    </div>
+
+                    <div class="contact-detail">
+                        <div class="contact-detail-icon">
+                            <i class="fas fa-file-contract"></i>
+                        </div>
+                        <div class="contact-detail-text">
+                            <h4>Communication Standard</h4>
+                            <span>100% Email Documented</span>
+                        </div>
+                    </div>
+
+                    <div class="contact-detail">
+                        <div class="contact-detail-icon">
+                            <i class="fas fa-user-check"></i>
+                        </div>
+                        <div class="contact-detail-text">
+                            <h4>Project Acceptance</h4>
+                            <span>Selective — Serious Inquiries Only</span>
+                        </div>
+                    </div>
+
+                    <div style="margin-top: 30px; padding: 25px; background: linear-gradient(135deg, rgba(45,27,105,0.05), rgba(212,175,55,0.05)); border-radius: 15px; border: 1px solid rgba(212,175,55,0.15);">
+                        <p style="font-family: 'Cormorant Garamond', serif; font-size: 1.15rem; color: var(--deep-purple); font-style: italic; margin: 0; line-height: 1.8;">"Your book's next chapter begins with one email. The authors who build lasting success are the ones who take action — not tomorrow, but now."</p>
+                        <p style="color: var(--gold); font-weight: 700; font-size: 0.85rem; margin-top: 10px; margin-bottom: 0;">— John Book Expert</p>
+                    </div>
+                </div>
+
+                <div class="contact-form-wrapper" data-aos="fade-left">
+                    <h3>Project Inquiry Form</h3>
+                    <p class="form-subtitle">This form sends directly to my inbox. I respond to every serious inquiry within 48 hours.</p>
+
+                    <form action="https://formspree.io/f/mpqgpady" method="POST">
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="name">Your Full Name *</label>
+                                <input type="text" id="name" name="name" placeholder="Your complete name" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="email">Your Email *</label>
+                                <input type="email" id="email" name="email" placeholder="Your email address" required>
+                            </div>
+                        </div>
+
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="bookTitle">Book Title *</label>
+                                <input type="text" id="bookTitle" name="bookTitle" placeholder="Your book's title" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="genre">Genre / Category *</label>
+                                <input type="text" id="genre" name="genre" placeholder="e.g., Self-Help, Fiction, Business" required>
+                            </div>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="publishStatus">Current Publishing Status *</label>
+                            <select id="publishStatus" name="publishStatus" required>
+                                <option value="" disabled selected>Select your current status</option>
+                                <option value="Published on Amazon KDP">Published on Amazon KDP</option>
+                                <option value="Published with Traditional Publisher">Published with Traditional Publisher</option>
+                                <option value="Published on IngramSpark">Published on IngramSpark</option>
+                                <option value="Published on Multiple Platforms">Published on Multiple Platforms</option>
+                                <option value="Manuscript Ready - Not Yet Published">Manuscript Ready — Not Yet Published</option>
+                                <option value="Manuscript In Progress">Manuscript In Progress</option>
+                                <option value="Other">Other</option>
+                            </select>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="service">Service You Are Interested In *</label>
+                            <select id="service" name="service" required>
+                                <option value="" disabled selected>Select primary service needed</option>
+                                <option value="Book Visibility & SEO Optimization">Book Visibility & SEO Optimization</option>
+                                <option value="Book Positioning Strategy">Book Positioning Strategy</option>
+                                <option value="Developmental Editing">Developmental Editing</option>
+                                <option value="Audiobook Expansion Strategy">Audiobook Expansion Strategy</option>
+                                <option value="Book Trailer Production">Book Trailer Production</option>
+                                <option value="Authority & Magazine Feature">Authority & Magazine Feature</option>
+                                <option value="Multiple Services">Multiple Services — Need Guidance</option>
+                                <option value="Not Sure">Not Sure — Need Expert Assessment</option>
+                            </select>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="challenge">Your Primary Visibility Challenge *</label>
+                            <textarea id="challenge" name="challenge" placeholder="Describe in detail what is currently happening with your book's visibility and sales performance. What is working? What is not? What have you tried? What specific outcomes have you been unable to achieve? The more specific you are, the more precise my evaluation will be." required></textarea>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="goal">Your Strategic Goal</label>
+                            <textarea id="goal" name="goal" placeholder="What does success look like for your book? What ranking, reader demographic, sales volume, or authority signals are you targeting? What does the best-case outcome look like for you and your book?" style="min-height: 100px;"></textarea>
+                        </div>
+
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="timeline">Your Timeline</label>
+                                <input type="text" id="timeline" name="timeline" placeholder="When do you want to begin?">
+                            </div>
+                            <div class="form-group">
+                                <label for="hearAbout">How Did You Find Me?</label>
+                                <input type="text" id="hearAbout" name="hearAbout" placeholder="Google, referral, social media, etc.">
+                            </div>
+                        </div>
+
+                        <input type="hidden" name="_subject" value="🔥 New Project Inquiry — John Book Expert Website">
+                        <input type="hidden" name="_template" value="table">
+
+                        <button type="submit" class="form-submit">
+                            <i class="fas fa-paper-plane" style="margin-right: 8px;"></i>
+                            Submit Project Inquiry
+                        </button>
+
+                        <p style="text-align: center; font-size: 0.78rem; color: var(--text-light); margin-top: 15px;">This form sends directly to johnbookexperts@gmail.com. I personally read and respond to every inquiry within 48 hours.</p>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ========== FINAL CTA ========== -->
+    <div class="cta-banner">
+        <div class="cta-content" data-aos="fade-up">
+            <h2>Your Book Has a Reader Waiting Right Now.</h2>
+            <p>Somewhere, at this exact moment, there is a person searching for exactly the kind of content, story, insight, or experience that your book contains. If your book is not positioned correctly, not optimized for discovery, not backed by the visibility infrastructure that makes it findable — that reader will never find it. They will find something else.</p>
+            <p>Every day that passes without a professional visibility strategy in place is another day that reader does not find your book.</p>
+
+            <div class="cta-email-display">
+                <i class="fas fa-envelope"></i>
+                <a href="mailto:johnbookexperts@gmail.com">johnbookexperts@gmail.com</a>
+            </div>
+
+            <p style="margin-top: 20px; font-size: 0.9rem; color: rgba(255,255,255,0.5);">I look forward to reading about your book.</p>
+            <p style="font-family: 'Playfair Display', serif; font-size: 1.2rem; color: var(--gold); font-weight: 700; margin-top: 10px;">— John Book Expert</p>
+            <p style="font-size: 0.8rem; color: rgba(255,255,255,0.4); letter-spacing: 2px; text-transform: uppercase;">Book Visibility & Positioning Specialist</p>
+        </div>
+    </div>
+
+    <!-- ========== FOOTER ========== -->
+    <footer class="footer">
+        <div class="footer-main">
+            <div class="footer-brand">
+                <img src="John book expert logo.png" alt="John Book Expert Logo">
+                <h3>John Book Expert</h3>
+                <span class="footer-title">Book Visibility & Positioning Specialist</span>
+                <p>Transforming books from hidden manuscripts into discovered, positioned, and profitable authority assets. All projects documented. All results accountable.</p>
+
+                <div class="footer-email-box">
+                    <i class="fas fa-envelope"></i>
+                    <a href="mailto:johnbookexperts@gmail.com">johnbookexperts@gmail.com</a>
+                </div>
+            </div>
+
+            <div class="footer-col">
+                <h4>Services</h4>
+                <ul>
+                    <li><a href="#services"><i class="fas fa-chevron-right"></i> Book Visibility & SEO</a></li>
+                    <li><a href="#services"><i class="fas fa-chevron-right"></i> Book Positioning Strategy</a></li>
+                    <li><a href="#services"><i class="fas fa-chevron-right"></i> Developmental Editing</a></li>
+                    <li><a href="#services"><i class="fas fa-chevron-right"></i> Audiobook Expansion</a></li>
+                    <li><a href="#services"><i class="fas fa-chevron-right"></i> Book Trailer Production</a></li>
+                    <li><a href="#services"><i class="fas fa-chevron-right"></i> Authority & Magazine Feature</a></li>
+                </ul>
+            </div>
+
+            <div class="footer-col">
+                <h4>Quick Links</h4>
+                <ul>
+                    <li><a href="#top"><i class="fas fa-chevron-right"></i> Home</a></li>
+                    <li><a href="#about"><i class="fas fa-chevron-right"></i> About</a></li>
+                    <li><a href="#methodology"><i class="fas fa-chevron-right"></i> My Process</a></li>
+                    <li><a href="#featured"><i class="fas fa-chevron-right"></i> Featured Authors</a></li>
+                    <li><a href="#contact"><i class="fas fa-chevron-right"></i> Work With Me</a></li>
+                </ul>
+            </div>
+
+            <div class="footer-col">
+                <h4>Professional Standard</h4>
+                <ul>
+                    <li><a href="#methodology"><i class="fas fa-check"></i> 100% Email Documented</a></li>
+                    <li><a href="#methodology"><i class="fas fa-check"></i> Written Agreements Only</a></li>
+                    <li><a href="#methodology"><i class="fas fa-check"></i> Full Accountability</a></li>
+                    <li><a href="#methodology"><i class="fas fa-check"></i> 48 Hour Response</a></li>
+                    <li><a href="#methodology"><i class="fas fa-check"></i> Selective Acceptance</a></li>
+                    <li><a href="#methodology"><i class="fas fa-check"></i> Documented Deliverables</a></li>
+                </ul>
+            </div>
+        </div>
+
+        <div class="footer-bottom">
+            <p>© 2025 John Book Expert. All Rights Reserved. Book Visibility & Positioning Specialist.</p>
+            <p class="footer-bottom-note">Projects are accepted selectively based on alignment, readiness, and strategic fit. Serious inquiries only.</p>
+        </div>
+    </footer>
+
+    <!-- ========== SCRIPTS ========== -->
+    <!-- AOS Library -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/aos/2.3.4/aos.js"></script>
+
+    <script>
+        // ===== PRELOADER =====
+        window.addEventListener('load', function() {
+            setTimeout(function() {
+                document.getElementById('preloader').classList.add('hidden');
+            }, 2800);
+        });
+
+        // ===== AOS INIT =====
+        AOS.init({
+            duration: 1000,
+            easing: 'ease-out-cubic',
+            once: true,
+            offset: 80,
+            delay: 0
+        });
+
+        // ===== NAVBAR SCROLL =====
+        const navbar = document.getElementById('navbar');
+        const backToTop = document.getElementById('backToTop');
+
+        window.addEventListener('scroll', function() {
+            if (window.scrollY > 80) {
+                navbar.classList.add('scrolled');
+            } else {
+                navbar.classList.remove('scrolled');
+            }
+
+            if (window.scrollY > 500) {
+                backToTop.classList.add('visible');
+            } else {
+                backToTop.classList.remove('visible');
+            }
+        });
+
+        // ===== HAMBURGER MENU =====
+        const hamburger = document.getElementById('hamburger');
+        const navLinks = document.getElementById('navLinks');
+
+        hamburger.addEventListener('click', function() {
+            hamburger.classList.toggle('active');
+            navLinks.classList.toggle('active');
+        });
+
+        // Close mobile menu on link click
+        document.querySelectorAll('.nav-links a').forEach(function(link) {
+            link.addEventListener('click', function() {
+                hamburger.classList.remove('active');
+                navLinks.classList.remove('active');
+            });
+        });
+
+        // ===== SMOOTH SCROLL =====
+        document.querySelectorAll('a[href^="#"]').forEach(function(anchor) {
+            anchor.addEventListener('click', function(e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    const offsetTop = target.offsetTop - 80;
+                    window.scrollTo({
+                        top: offsetTop,
+                        behavior: 'smooth'
+                    });
+                }
+            });
+        });
+
+        // ===== HERO PARTICLES =====
+        function createParticles() {
+            const container = document.getElementById('heroParticles');
+            if (!container) return;
+
+            for (let i = 0; i < 30; i++) {
+                const particle = document.createElement('div');
+                particle.classList.add('particle');
+
+                const size = Math.random() * 6 + 2;
+                particle.style.width = size + 'px';
+                particle.style.height = size + 'px';
+                particle.style.left = Math.random() * 100 + '%';
+                particle.style.animationDuration = (Math.random() * 15 + 10) + 's';
+                particle.style.animationDelay = (Math.random() * 10) + 's';
+
+                container.appendChild(particle);
+            }
+        }
+        createParticles();
+
+        // ===== COUNTER ANIMATION =====
+        function animateCounters() {
+            const counters = document.querySelectorAll('.counter-number, .hero-stat-number');
+
+            const observer = new IntersectionObserver(function(entries) {
+                entries.forEach(function(entry) {
+                    if (entry.isIntersecting) {
+                        const counter = entry.target;
+                        const target = parseInt(counter.getAttribute('data-target'));
+
+                        if (target && !counter.classList.contains('counted')) {
+                            counter.classList.add('counted');
+                            let current = 0;
+                            const increment = target / 80;
+                            const duration = 2000;
+                            const stepTime = duration / 80;
+
+                            const timer = setInterval(function() {
+                                current += increment;
+                                if (current >= target) {
+                                    current = target;
+                                    clearInterval(timer);
+                                }
+
+                                if (target === 98 || target === 100) {
+                                    counter.textContent = Math.floor(current) + '%';
+                                } else if (target >= 100 && target !== 100) {
+                                    counter.textContent = Math.floor(current) + '+';
+                                } else {
+                                    counter.textContent = Math.floor(current);
+                                }
+                            }, stepTime);
+                        }
+
+                        observer.unobserve(counter);
+                    }
+                });
+            }, { threshold: 0.5 });
+
+            counters.forEach(function(counter) {
+                observer.observe(counter);
+            });
+        }
+        animateCounters();
+
+        // ===== ACTIVE NAV LINK =====
+        const sections = document.querySelectorAll('section[id]');
+
+        window.addEventListener('scroll', function() {
+            let current = '';
+            sections.forEach(function(section) {
+                const sectionTop = section.offsetTop - 150;
+                if (window.scrollY >= sectionTop) {
+                    current = section.getAttribute('id');
+                }
+            });
+
+            document.querySelectorAll('.nav-links a').forEach(function(link) {
+                link.style.color = '';
+                if (link.getAttribute('href') === '#' + current) {
+                    link.style.color = '#D4AF37';
+                }
+            });
+        });
+
+        // ===== PARALLAX EFFECT ON HERO =====
+        window.addEventListener('scroll', function() {
+            const hero = document.querySelector('.hero-content');
+            if (hero) {
+                const scrolled = window.scrollY;
+                if (scrolled < 800) {
+                    hero.style.transform = 'translateY(' + (scrolled * 0.15) + 'px)';
+                    hero.style.opacity = 1 - (scrolled * 0.001);
+                }
+            }
+        });
+
+        // ===== SCROLL REVEAL FOR CARDS =====
+        const revealCards = document.querySelectorAll('.service-card, .truth-card, .why-card, .testimonial-card');
+
+        const cardObserver = new IntersectionObserver(function(entries) {
+            entries.forEach(function(entry) {
+                if (entry.isIntersecting) {
+                    entry.target.style.opacity = '1';
+                    entry.target.style.transform = 'translateY(0)';
+                }
+            });
+        }, { threshold: 0.1 });
+
+        revealCards.forEach(function(card) {
+            card.style.opacity = '0';
+            card.style.transform = 'translateY(30px)';
+            card.style.transition = 'all 0.8s cubic-bezier(0.4, 0, 0.2, 1)';
+            cardObserver.observe(card);
+        });
+
+        // ===== FORM SUBMISSION CONFIRMATION =====
+        const form = document.querySelector('form');
+        if (form) {
+            form.addEventListener('submit', function(e) {
+                const submitBtn = form.querySelector('.form-submit');
+                submitBtn.textContent = 'Sending Your Inquiry...';
+                submitBtn.style.opacity = '0.7';
+                submitBtn.style.pointerEvents = 'none';
+
+                setTimeout(function() {
+                    submitBtn.innerHTML = '<i class="fas fa-check" style="margin-right: 8px;"></i> Inquiry Sent Successfully!';
+                    submitBtn.style.background = 'linear-gradient(135deg, #28a745, #20c997)';
+                    submitBtn.style.color = '#fff';
+                    submitBtn.style.opacity = '1';
+                }, 2000);
+            });
+        }
+
+        // ===== TYPING EFFECT FOR HERO (Optional Enhancement) =====
+        // This adds a subtle cursor blink to the hero badge
+        const heroBadge = document.querySelector('.hero-badge span');
+        if (heroBadge) {
+            setInterval(function() {
+                heroBadge.style.opacity = heroBadge.style.opacity === '0.6' ? '1' : '0.6';
+            }, 3000);
+        }
+    </script>
+
+</body>
+</html>
